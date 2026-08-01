@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EEETN — Regenesis&trade; Cellular Regression Therapy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F0F4F2;
+    --bg-alt: #E4EBE7;
+    --ink: #0B2B2E;
+    --ink-soft: #274643;
+    --sage: #8A9B93;
+    --gold: #C4917B;
+    --gold-deep: #A6725C;
+    --scan: #4FD8C4;
+    --scan-dim: rgba(79, 216, 196, 0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Manrope', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 { font-family: 'Fraunces', serif; font-weight: 500; line-height: 1.15; }
+
+  .mono { font-family: 'IBM Plex Mono', monospace; }
+
+  a { color: inherit; }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(240, 244, 242, 0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(11, 43, 46, 0.08);
+  }
+  nav .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 76px;
+  }
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.02em;
+    font-weight: 500;
+  }
+  .logo span { color: var(--gold-deep); }
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  .nav-links a { text-decoration: none; opacity: 0.75; transition: opacity 0.2s; }
+  .nav-links a:hover { opacity: 1; }
+  .nav-cta {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 11px 24px;
+    border-radius: 2px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 76px;
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 60px;
+    align-items: center;
+    width: 100%;
+  }
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--scan);
+    box-shadow: 0 0 0 0 rgba(79,216,196,0.5);
+    animation: pulse-dot 2.4s infinite;
+  }
+  @keyframes pulse-dot {
+    0% { box-shadow: 0 0 0 0 rgba(79,216,196,0.5); }
+    70% { box-shadow: 0 0 0 8px rgba(79,216,196,0); }
+    100% { box-shadow: 0 0 0 0 rgba(79,216,196,0); }
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-deep);
+  }
+  .hero p.lede {
+    margin-top: 24px;
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+    max-width: 480px;
+  }
+  .hero-actions {
+    margin-top: 36px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 15px 30px;
+    border-radius: 2px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--ink-soft); }
+  .btn-ghost {
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--sage);
+    padding-bottom: 2px;
+  }
+
+  /* ===== SCAN VISUAL ===== */
+  .scan-visual {
+    position: relative;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .scan-visual svg { width: 100%; height: 100%; }
+  .scan-ring {
+    fill: none;
+    stroke: var(--sage);
+    stroke-opacity: 0.25;
+    stroke-width: 0.5;
+  }
+  .scan-node {
+    fill: var(--scan);
+  }
+  .scan-link {
+    stroke: var(--scan);
+    stroke-opacity: 0.35;
+    stroke-width: 0.6;
+  }
+  .scan-sweep {
+    stroke: var(--scan);
+    stroke-width: 1.2;
+    stroke-opacity: 0.9;
+    transform-origin: 100px 100px;
+    animation: sweep 4s linear infinite;
+  }
+  @keyframes sweep {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .scan-readout {
+    position: absolute;
+    bottom: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--gold-deep);
+    text-align: center;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  .scan-readout .val { color: var(--ink); opacity: 0.5; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scan-sweep, .eyebrow::before { animation: none; }
+  }
+
+  /* ===== SECTION SHARED ===== */
+  section { padding: 120px 0; }
+  .section-head {
+    max-width: 620px;
+    margin-bottom: 64px;
+  }
+  .section-head .eyebrow { margin-bottom: 18px; }
+  .section-head h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); font-weight: 400; }
+  .section-head p { margin-top: 18px; color: var(--ink-soft); font-size: 1.05rem; }
+
+  /* ===== SCIENCE ===== */
+  .science {
+    background: var(--ink);
+    color: var(--bg);
+    position: relative;
+  }
+  .science .section-head p { color: rgba(240,244,242,0.7); }
+  .science .eyebrow { color: var(--scan); }
+  .science-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(240,244,242,0.1);
+    border: 1px solid rgba(240,244,242,0.1);
+  }
+  .science-card {
+    background: var(--ink);
+    padding: 36px 32px;
+  }
+  .science-card .mono {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--scan);
+    text-transform: uppercase;
+  }
+  .science-card h3 {
+    margin-top: 14px;
+    font-size: 1.25rem;
+    font-weight: 400;
+  }
+  .science-card p {
+    margin-top: 12px;
+    font-size: 0.92rem;
+    color: rgba(240,244,242,0.65);
+  }
+
+  /* ===== EXPERIENCE (numbered — real sequence) ===== */
+  .experience-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .exp-row {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 32px;
+    padding: 36px 0;
+    border-top: 1px solid rgba(11,43,46,0.12);
+  }
+  .exp-row:last-child { border-bottom: 1px solid rgba(11,43,46,0.12); }
+  .exp-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--gold-deep);
+    padding-top: 4px;
+  }
+  .exp-row h3 { font-size: 1.3rem; font-weight: 500; margin-bottom: 8px; }
+  .exp-row p { color: var(--ink-soft); max-width: 560px; }
+  .exp-duration {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--sage);
+    margin-top: 10px;
+    display: block;
+  }
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonials { background: var(--bg-alt); }
+  .test-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .test-card {
+    background: var(--bg);
+    padding: 32px 28px;
+    border: 1px solid rgba(11,43,46,0.08);
+  }
+  .test-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--scan));
+    opacity: 0.85;
+    margin-bottom: 18px;
+  }
+  .test-card p.quote {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+  }
+  .test-meta {
+    margin-top: 18px;
+    font-size: 0.82rem;
+    color: var(--sage);
+  }
+  .test-meta .name { color: var(--ink); font-weight: 600; }
+
+  /* ===== FAQ ===== */
+  .faq-item {
+    border-top: 1px solid rgba(11,43,46,0.12);
+    padding: 28px 0;
+  }
+  .faq-item:last-child { border-bottom: 1px solid rgba(11,43,46,0.12); }
+  .faq-item h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    font-family: 'Manrope', sans-serif;
+  }
+  .faq-item p {
+    margin-top: 10px;
+    color: var(--ink-soft);
+    max-width: 640px;
+  }
+
+  /* ===== CTA ===== */
+  .cta-band {
+    background: var(--ink);
+    color: var(--bg);
+    text-align: center;
+  }
+  .cta-band h2 { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 400; max-width: 700px; margin: 0 auto; }
+  .cta-band p { margin-top: 20px; color: rgba(240,244,242,0.65); }
+  .cta-band .btn-primary {
+    margin-top: 36px;
+    background: var(--gold);
+    color: var(--ink);
+    display: inline-block;
+  }
+  .cta-band .btn-primary:hover { background: var(--scan); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    padding: 56px 0 40px;
+    font-size: 0.82rem;
+    color: var(--sage);
+  }
+  .footer-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  footer .legal {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(11,43,46,0.1);
+    font-size: 0.75rem;
+    max-width: 720px;
+  }
+
+  /* ===== REVIEWS ===== */
+  .reviews { background: var(--bg); }
+  .reviews-summary {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+  .reviews-score {
+    font-family: 'Fraunces', serif;
+    font-size: 3.2rem;
+    font-weight: 400;
+    line-height: 1;
+  }
+  .reviews-score-meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--sage);
+    margin-top: 6px;
+  }
+  .star-filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .star-filter {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    padding: 9px 16px;
+    border: 1px solid rgba(11,43,46,0.2);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .star-filter:hover { border-color: var(--ink); }
+  .star-filter.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: rgba(11,43,46,0.1);
+    border: 1px solid rgba(11,43,46,0.1);
+  }
+  .review-card {
+    background: var(--bg);
+    padding: 28px 30px;
+    display: none;
+  }
+  .review-card.show { display: block; }
+  .review-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .review-stars {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    color: var(--gold-deep);
+  }
+  .review-stars .dim { color: rgba(11,43,46,0.18); }
+  .review-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .review-date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--sage);
+  }
+  .review-body {
+    color: var(--ink-soft);
+    max-width: 680px;
+  }
+  .review-card[data-rating="1"] .review-body,
+  .review-card[data-rating="2"] .review-body {
+    color: var(--ink);
+  }
+  .no-reviews {
+    padding: 40px 30px;
+    text-align: center;
+    color: var(--sage);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    display: none;
+  }
+  .no-reviews.show { display: block; }
+
+  /* ===== BOOKING FORM ===== */
+  .book-form {
+    max-width: 480px;
+    margin: 36px auto 0;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .book-form label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(240,244,242,0.55);
+    margin-bottom: 6px;
+    display: block;
+  }
+  .book-form input,
+  .book-form textarea {
+    width: 100%;
+    background: rgba(240,244,242,0.06);
+    border: 1px solid rgba(240,244,242,0.2);
+    color: var(--bg);
+    padding: 12px 14px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.95rem;
+    border-radius: 2px;
+  }
+  .book-form input::placeholder,
+  .book-form textarea::placeholder { color: rgba(240,244,242,0.35); }
+  .book-form input:focus,
+  .book-form textarea:focus {
+    outline: none;
+    border-color: var(--scan);
+  }
+  .book-form textarea { resize: vertical; min-height: 100px; }
+  .book-form button {
+    margin-top: 8px;
+    background: var(--gold);
+    color: var(--ink);
+    border: none;
+    padding: 15px 30px;
+    border-radius: 2px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .book-form button:hover { background: var(--scan); }
+
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .scan-visual { max-width: 320px; margin: 0 auto; order: -1; }
+    .nav-links { display: none; }
+    .science-grid, .test-grid { grid-template-columns: 1fr; }
+    .exp-row { grid-template-columns: 50px 1fr; }
+    .reviews-summary { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">EEE<span>TN</span></div>
+    <ul class="nav-links">
+      <li><a href="#science">The Science</a></li>
+      <li><a href="#experience">The Experience</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="#book" class="nav-cta">Book a Consultation</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Now enrolling — Phase 3 cohort</div>
+      <h1>Your cells don't know<br>how old you are.<br><em>Let's remind them.</em></h1>
+      <p class="lede">Regenesis&trade; is the first cellular regression therapy delivered through guided nanotherapy — no repeat sessions required, no surgery, nothing for you to wear. One visit. A certified technician handles the rest.</p>
+      <div class="hero-actions">
+        <a href="#book" class="btn-primary">Reserve Your Session</a>
+        <a href="#science" class="btn-ghost">How it works</a>
+      </div>
+    </div>
+    <div class="scan-visual">
+      <svg viewBox="0 0 200 200">
+        <circle class="scan-ring" cx="100" cy="100" r="90"/>
+        <circle class="scan-ring" cx="100" cy="100" r="65"/>
+        <g class="scan-links" id="scanLinks"></g>
+        <g class="scan-nodes" id="scanNodes"></g>
+        <line class="scan-sweep" x1="100" y1="100" x2="100" y2="10"/>
+      </svg>
+      <div class="scan-readout">CELLULAR AGE DELTA <span class="val">−14.2 YRS (SIMULATED)</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="science" id="science">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">The Science</div>
+      <h2>Regression, not repair.</h2>
+      <p>Traditional anti-aging treats the surface. Regenesis addresses the source: the cellular signaling patterns that tell your body how old to behave. A precision-guided nanotherapy platform re-teaches those patterns from the inside — administered, monitored, and guided in real time by a certified EEETN technician.</p>
+    </div>
+    <div class="science-grid">
+      <div class="science-card">
+        <div class="mono">01 — Introduction</div>
+        <h3>A single administered dose</h3>
+        <p>A proprietary nanotherapy solution is introduced to your bloodstream in a single visit — nothing for you to wear, nothing further required on your end.</p>
+      </div>
+      <div class="science-card">
+        <div class="mono">02 — Guided Regression</div>
+        <h3>Precision, technician-guided</h3>
+        <p>Using our CORTEX-7 interface, a certified technician guides the nanotherapy swarm directly to targeted cellular structures throughout your body in real time.</p>
+      </div>
+      <div class="science-card">
+        <div class="mono">03 — Retention</div>
+        <h3>The body remembers</h3>
+        <p>Once regression begins, our clients report the effect compounds naturally over the following weeks as the treatment continues working beneath the surface.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="experience" id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">The Experience</div>
+      <h2>What actually happens in the chair.</h2>
+      <p>Every Regenesis session follows the same protocol, refined over years of clinical iteration.</p>
+    </div>
+    <div class="experience-list">
+      <div class="exp-row">
+        <div class="exp-num">01</div>
+        <div>
+          <h3>Arrival &amp; administration</h3>
+          <p>You're seated in our recline suite. A certified technician administers your dose and confirms you're comfortable before anything else begins.</p>
+          <span class="exp-duration">≈ 6 MINUTES</span>
+        </div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-num">02</div>
+        <div>
+          <h3>Guided rest</h3>
+          <p>You're guided through a slow relaxation sequence while the treatment takes hold. Most clients describe this part as effortless — many don't remember it clearly afterward, which is completely normal.</p>
+          <span class="exp-duration">≈ 9 MINUTES</span>
+        </div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-num">03</div>
+        <div>
+          <h3>Active regression</h3>
+          <p>The core of the visit. Your technician actively guides the treatment through your system in real time. You may notice a warmth moving through your body and a sense of time passing strangely — this is expected, not a malfunction.</p>
+          <span class="exp-duration">≈ 24 MINUTES</span>
+        </div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-num">04</div>
+        <div>
+          <h3>Return &amp; integration</h3>
+          <p>You're given time to reorient before leaving. Some clients feel immediately lighter; others need a day or two before they notice the shift.</p>
+          <span class="exp-duration">≈ 6 MINUTES</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Client Outcomes</div>
+      <h2>They didn't believe it either.</h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="test-avatar"></div>
+        <p class="quote">"I stopped counting candles a long time ago. After one visit, I've genuinely lost track for a completely different reason."</p>
+        <div class="test-meta"><span class="name">R. Halloway</span> — Visited 2 weeks ago</div>
+      </div>
+      <div class="test-card">
+        <div class="test-avatar"></div>
+        <p class="quote">"My family says I look wonderful. I don't remember much of the visit itself, but the results speak for themselves."</p>
+        <div class="test-meta"><span class="name">M. Adeyemi</span> — Visited 1 month ago</div>
+      </div>
+      <div class="test-card">
+        <div class="test-avatar"></div>
+        <p class="quote">"Worth every penny. Already planning to go back for a second visit — once wasn't enough."</p>
+        <div class="test-meta"><span class="name">D. Okonkwo-Reyes</span> — Visited 3 weeks ago</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Verified Reviews</div>
+      <h2>What clients (and their families) are saying.</h2>
+      <p>All reviews shown as submitted, unedited.</p>
+    </div>
+
+    <div class="reviews-summary">
+      <div>
+        <div class="reviews-score">3.4</div>
+        <div class="reviews-score-meta">BASED ON 11 VERIFIED REVIEWS</div>
+      </div>
+      <div class="star-filters" id="starFilters">
+        <button class="star-filter active" data-filter="all">All</button>
+        <button class="star-filter" data-filter="5">★★★★★</button>
+        <button class="star-filter" data-filter="4">★★★★☆</button>
+        <button class="star-filter" data-filter="3">★★★☆☆</button>
+        <button class="star-filter" data-filter="2">★★☆☆☆</button>
+        <button class="star-filter" data-filter="1">★☆☆☆☆</button>
+      </div>
+    </div>
+
+    <div class="review-list" id="reviewList">
+      <div class="review-card show" data-rating="5">
+        <div class="review-top">
+          <div>
+            <span class="review-stars">★★★★★<span class="dim"></span></span>
+            <span class="review-name"> — Genevieve T.</span>
+          </div>
+          <span class="review-date">Visited 2 weeks ago</span>
+        </div>
+        <p class="review-body">Best decision I've made in years. I feel incredible, I look incredible, and the staff were so warm the whole visit. One and done — exactly as promised.</p>
+      </div>
+
+      <div class="review-card show" data-rating="5">
+        <div class="review-top">
+          <div>
+            <span class="review-stars">★★★★★<span class="dim"></span></span>
+            <span class="review-name"> — Marcus O.</span>
+          </div>
+          <span class="review-date">Visited 1 month ago</span>
+        </div>
+        <p class="review-body">Went in skeptical, came out a believer. My wife noticed a difference within days. Can't recommend enough.</p>
+      </div>
+
+      <div class="review-card show" data-rating="4">
+        <div class="review-top">
+          <div>
+            <span class="review-stars">★★★★<span class="dim">☆</span></span>
+            <span class="review-name"> — Priya S.</span>
+          </div>
+          <span class="review-date">Visited 3 weeks ago</span>
+        </div>
+        <p class="review-body">Results are genuinely amazing. I did get a pretty rough headache for a couple of days afterward, but they told me that's normal and it hasn't changed how I feel about the results.</p>
+      </div>
+
+      <div class="review-card show" data-rating="4">
+        <div class="review-top">
+          <div>
+            <span class="review-stars">★★★★<span class="dim">☆</span></span>
+            <span class="review-name"> — Harold B.</span>
+          </div>
+          <span class="review-date">Visited 6 weeks ago</span>
+        </div>
+        <p class="review-body">Love the results, love how I look. Only wish they'd explained the "memory gap" part more clearly before my visit rather than after.</p>
+      </div>
+
+      <div class="review-card show" data-rating="3">
+        <div class="review-top">
+          <div>
+            <span class="review-stars">★★★<span class="dim">☆☆</span></span>
+            <span class="review-name"> — Lauren K.</span>
+          </div>
+          <span class="review-date">Visited 2 months ago</span>
+        </div>
+        <p class="review-body">The physical results are real, I'll give them that. But my husband keeps saying I've been "different" since my visit. I keep asking what he means. He won't really explain it.</p>
+      </div>
+
+      <div class="review-card show" data-rating="3">
+        <div class="review-top">
+          <div>
+            <span class="review-stars">★★★<span class="dim">☆☆</span></span>
+            <span class="review-name"> — D. Fennimore</span>
+          </div>
+          <span class="review-date">Visited 3 months ago</span>
+        </div>
+        <p class="review-body">Effective, no complaints on the results themselves. But something about my memory hasn't felt quite right since a few weeks after. Might just be me. Wouldn't rule out going back though.</p>
+      </div>
+
+      <div class="review-card show" data-rating="2">
+        <div class="review-top">
+          <div>
+            <span class="review-stars">★★<span class="dim">☆☆☆</span></span>
+            <span class="review-name"> — Anonymous</span>
+          </div>
+          <span class="review-date">Family member — 4 months since her visit</span>
+        </div>
+        <p class="review-body">My mother did this. She looks twenty years younger, I'll admit that. She also doesn't remember my name some days now. It didn't start right away — it's been creeping in for the last month or so. I don't know what to do with that trade. Do not recommend.</p>
+      </div>
+
+      <div class="review-card show" data-rating="2">
+        <div class="review-top">
+          <div>
+            <span class="review-stars">★★<span class="dim">☆☆☆</span></span>
+            <span class="review-name"> — T. Alvarez</span>
+          </div>
+          <span class="review-date">Family member — 5 months since her visit</span>
+        </div>
+        <p class="review-body">She was completely fine for the first couple months. Now she just... stares, most of the day. Doesn't respond the way she used to. Something isn't right and nobody there will give me a straight answer.</p>
+      </div>
+
+      <div class="review-card show" data-rating="1">
+        <div class="review-top">
+          <div>
+            <span class="review-stars">★<span class="dim">☆☆☆☆</span></span>
+            <span class="review-name"> — Anonymous</span>
+          </div>
+          <span class="review-date">Family member — 7 months since his visit</span>
+        </div>
+        <p class="review-body">My husband was completely himself for the first month after. It crept in slowly after that — I couldn't even tell you the exact day it changed. He looks incredible for his age, better than he has in a decade. There's just nobody home behind it anymore. He sits. He doesn't talk unless spoken to first. Please think very hard before doing this to someone you love.</p>
+      </div>
+
+      <div class="review-card show" data-rating="1">
+        <div class="review-top">
+          <div>
+            <span class="review-stars">★<span class="dim">☆☆☆☆</span></span>
+            <span class="review-name"> — R. Okafor</span>
+          </div>
+          <span class="review-date">Family member — 8 months since her visit</span>
+        </div>
+        <p class="review-body">It's been eight months since my mother's visit. She walks, she eats, her hands still move the way they always did. She doesn't talk anymore. She just looks at the wall for hours. The first month, none of us would have guessed anything was wrong. I genuinely don't know who I'm taking care of at this point.</p>
+      </div>
+
+      <div class="review-card show" data-rating="1">
+        <div class="review-top">
+          <div>
+            <span class="review-stars">★<span class="dim">☆☆☆☆</span></span>
+            <span class="review-name"> — Anonymous</span>
+          </div>
+          <span class="review-date">Family member — 1 year since his visit</span>
+        </div>
+        <p class="review-body">AVOID. My father had one visit, just one. Physically he has never looked better in his life. It took the better part of a year, but he does not recognize any of us anymore. I have called EEETN eleven times this month. Nobody calls back.</p>
+      </div>
+    </div>
+
+    <div class="no-reviews" id="noReviews">No reviews match this filter.</div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Questions</div>
+      <h2>Before you book.</h2>
+    </div>
+    <div class="faq-item">
+      <h3>Is it safe to attend my visit alone?</h3>
+      <p>Yes — in fact, we recommend it. Regression works best without outside interruption, and most clients find they prefer to keep their treatment private.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Why can't I remember parts of the visit?</h3>
+      <p>This is expected and not a cause for concern. The active regression phase involves a deep guided state, and gaps in memory are simply a normal part of how the treatment works.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What happens to the data collected during my visit?</h3>
+      <p>All monitoring data collected during your treatment is retained by EEETN under our standard client agreement to support your continued care and ongoing protocol refinement.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I come back for a second visit?</h3>
+      <p>One visit is enough for most clients. Some choose to return for additional treatment — we recommend waiting at least six months between visits for best results.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" id="book">
+  <div class="wrap">
+    <h2>Your next birthday doesn't have to count.</h2>
+    <p>Consultations are complimentary. Sessions begin the same week.</p>
+    <form class="book-form" action="mailto:REPLACE_WITH_YOUR_EMAIL@example.com" method="post" enctype="text/plain">
+      <div>
+        <label for="fname">Name</label>
+        <input type="text" id="fname" name="Name" placeholder="Your full name" required>
+      </div>
+      <div>
+        <label for="femail">Email</label>
+        <input type="email" id="femail" name="Email" placeholder="you@example.com" required>
+      </div>
+      <div>
+        <label for="fmsg">Message</label>
+        <textarea id="fmsg" name="Message" placeholder="Tell us a little about what you're hoping for..."></textarea>
+      </div>
+      <button type="submit">Reserve Your Session</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="logo">EEE<span>TN</span></div>
+      <div class="mono" style="font-size:0.75rem;">REGENESIS&trade; IS A REGISTERED TREATMENT PROTOCOL OF EEETN</div>
+    </div>
+    <div class="legal">
+      Regenesis is intended for adults 40+ evaluated as suitable candidates during consultation. Individual results vary. EEETN makes no guarantee of outcome and clients acknowledge treatment terms prior to their first session.
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Generate the neural scan node network procedurally
+  const nodeCount = 14;
+  const nodes = [];
+  const svgNS = "http://www.w3.org/2000/svg";
+  const nodeGroup = document.getElementById('scanNodes');
+  const linkGroup = document.getElementById('scanLinks');
+
+  for (let i = 0; i < nodeCount; i++) {
+    const angle = (i / nodeCount) * Math.PI * 2 + (Math.random() * 0.3);
+    const radius = 35 + Math.random() * 40;
+    const x = 100 + Math.cos(angle) * radius;
+    const y = 100 + Math.sin(angle) * radius;
+    nodes.push({x, y});
+  }
+
+  nodes.forEach((n, i) => {
+    // connect to 1-2 nearest neighbors
+    const next = nodes[(i + 1) % nodes.length];
+    const line = document.createElementNS(svgNS, 'line');
+    line.setAttribute('class', 'scan-link');
+    line.setAttribute('x1', n.x);
+    line.setAttribute('y1', n.y);
+    line.setAttribute('x2', next.x);
+    line.setAttribute('y2', next.y);
+    linkGroup.appendChild(line);
+
+    const circle = document.createElementNS(svgNS, 'circle');
+    circle.setAttribute('class', 'scan-node');
+    circle.setAttribute('cx', n.x);
+    circle.setAttribute('cy', n.y);
+    circle.setAttribute('r', 2 + Math.random() * 1.5);
+    circle.style.opacity = 0.5 + Math.random() * 0.5;
+    nodeGroup.appendChild(circle);
+  });
+
+  // Reviews star filter
+  const filterButtons = document.querySelectorAll('.star-filter');
+  const reviewCards = document.querySelectorAll('.review-card');
+  const noReviews = document.getElementById('noReviews');
+
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      let visibleCount = 0;
+
+      reviewCards.forEach(card => {
+        const matches = filter === 'all' || card.dataset.rating === filter;
+        card.classList.toggle('show', matches);
+        if (matches) visibleCount++;
+      });
+
+      noReviews.classList.toggle('show', visibleCount === 0);
+    });
+  });
+</script>
+
+</body>
+</html>
